@@ -68,7 +68,7 @@ else
     override SGDISK_MBR_FLAGS :=
 endif
 
-override IMAGE_NAME := template-$(ARCH)
+override IMAGE_NAME := apex
 
 # User controllable size of the HDD image, in MiB.
 HDD_SIZE := 64
