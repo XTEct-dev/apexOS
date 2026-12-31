@@ -1,93 +1,146 @@
-# ApexOS
+# ApexOS 2.0
 
-**A small experimental text-based operating system built with C++.**
+**An experimental operating system built with C++.**
 
-<escape>⚠️</escape> **BETA SOFTWARE — NOT A RELEASE**
+ApexOS is an operating system project focused on low-level programming, kernel development, graphical interfaces, hardware support, and command-line environments.
 
-ApexOS is an experimental operating system project designed to explore low-level programming, operating system development, and command-line interfaces.
+This project is a fork of the original ApexOS by **parge-dev**, continued and developed by **XTEct-dev**.
 
 ---
 
-## Current Version
+## Current Release
 
 | Information | Details |
 |---|---|
 | OS Name | ApexOS |
-| Version | 1.0 |
-| Build | Beta |
-| Test | 1 |
-| Language | C++ |
+| Version | 2.0 |
 | Architecture | x86_64 |
+| Kernel Language | C++ |
 | Bootloader | Limine |
-| Status | Experimental |
+| Desktop Environment | TriUI |
+| Release Status | Released |
+
+---
 
 ## Features
 
-- Text-based user interface
-- Keyboard support
+### Core System
+- Custom C++ operating system kernel
+- Limine bootloader support
+- Keyboard input
 - Command-line shell
-- Custom username
+- Custom username support
 - Built-in commands
-- Beta developer commands
-- Reboot command
-- Custom ApexOS startup screen
 - System information commands
+- Virtual file commands
+- Reboot command
+- Shutdown command
 
-## Commands
+### TriUI Desktop Environment
+
+ApexOS 2.0 includes TriUI, a graphical desktop environment.
+
+- Graphical desktop
+- Mouse support
+- Multiple independent windows
+- Window dragging
+- Window resizing
+- Window close buttons
+- Desktop icons
+- Taskbar
+- Start menu
+- Built-in terminal window
+- Windows-style desktop interface
+
+---
+
+## Built-in Commands
 
 | Command | Description |
 |---|---|
-| `help` | Show available commands |
+| `help` | Display available commands |
 | `clear` | Clear the screen |
 | `cls` | Clear the screen |
-| `about` | About ApexOS |
-| `version` | Show OS version |
-| `ver` | Show OS version |
-| `name` | Change username |
-| `whoami` | Show current username |
+| `about` | Display information about ApexOS |
+| `version` | Display the OS version |
+| `ver` | Display the OS version |
+| `name` | Change the username |
+| `whoami` | Display the current username |
 | `echo` | Display text |
-| `banner` | Show ApexOS banner |
-| `ls` | Show virtual files |
-| `pwd` | Show current directory |
-| `uname` | Show system information |
-| `motd` | Show message of the day |
-| `credits` | Show project credits |
+| `banner` | Display the ApexOS banner |
+| `ls` | List virtual files |
+| `cat` | Display virtual file contents |
+| `pwd` | Display the current directory |
+| `uname` | Display system information |
+| `motd` | Display the message of the day |
+| `credits` | Display project credits |
+| `dev` | Access developer tools |
+| `triui` | Launch the TriUI desktop |
 | `reboot` | Restart ApexOS |
-| `shutdown` | Shutdown command |
+| `shutdown` | Shut down ApexOS |
 
 ### Developer Commands
 
-ApexOS Beta includes a `dev` command with experimental developer tools.
+ApexOS includes developer tools for testing and system development.
 
-Try:
+Run:
 
 ```bash
 dev help
 ```
 
-Developer commands are currently intended for beta testing.
+---
+
+## Planned Features
+
+### Hardware & Input Support
+- ACPI hardware discovery
+- I2C controller support
+- HID over I2C support
+- Built-in laptop touchpad support
+- Improved mouse and pointer support
+- Touchpad gestures
+- Additional hardware drivers
+
+### Application Support
+- HTML application support
+- HTML renderer
+- CSS support
+- JavaScript runtime
+- Python interpreter
+- Python GUI application API
+- Application launcher
+
+### System Improvements
+- Memory management
+- Kernel heap allocator
+- Filesystem support
+- Disk storage support
+- Improved hardware compatibility
+- Better device management
+
+### TriUI Improvements
+- More desktop applications
+- Improved window management
+- Desktop customization
+- Application icons
+- Better graphics rendering
 
 ---
 
-## Tested Hardware & Environment
+## Tested Environment
 
-ApexOS has been built and tested in the following environment.
-
-### Host Device Specifications
+### Build Environment
 
 | Specification | Details |
 |---|---|
-| Operating System | Debian GNU/Linux 13 (Trixie) |
-| Kernel | 6.6.147-09792-gc3031f3e2ec6 |
+| Operating System | Debian GNU 13 and ubuntu 26.04 lts |
 | Architecture | x86_64 |
-| Device Model | crosvm |
-| Manufacturer | ChromiumOS |
-| CPU | Intel Celeron N4020 @ 1.10GHz |
-| Total RAM | 2.7 GiB |
-| Available RAM at test | 1.1 GiB |
-| Swap | 0 B |
+| Compiler Language | C++ |
+| Build System | GNU Make |
+| Bootloader | Limine |
 
-### Virtual Machine Specifications
+### Virtual Machine
 
 | Specification | Details |
 |---|---|
@@ -96,14 +149,12 @@ ApexOS has been built and tested in the following environment.
 | Allocated RAM | 512 MB |
 | Boot Media | ApexOS ISO |
 | Bootloader | Limine |
-| Virtual Machine Type | x86_64 |
 
 ### Testing Notes
 
-- Built inside Debian GNU/Linux 13.
-- Tested on a ChromeOS Linux environment (Crostini).
-- Host processor: Intel Celeron N4020.
-- Tested using QEMU with 512 MB of virtual RAM.
+- Built using Debian GNU 13 and ubuntu 26.04 lts.
+- Tested using QEMU.
+- Tested with 512 MB of virtual RAM.
 - Booted using the Limine bootloader.
 
 These are tested configurations, not minimum system requirements.
@@ -112,59 +163,69 @@ These are tested configurations, not minimum system requirements.
 
 ## Building ApexOS
 
-ApexOS uses the Limine C++ template.
-
 ### Requirements
 
 - C++ compiler
-- Make
+- GNU Make
 - xorriso
 - QEMU (optional, for testing)
 
-### Build
-
-Clone the repository:
+### Clone the Repository
 
 ```bash
-git clone https://github.com/parge-dev/ApexOS.git
-cd ApexOS
+git clone https://github.com/XTEct-dev/apexOS.git
+cd apexOS
 ```
 
-Build the operating system:
+### Build
 
 ```bash
-make clean && make
+make -j2 all
+```
+
+The build generates:
+
+```text
+apex.iso
 ```
 
 ### Run in QEMU
 
 ```bash
-qemu-system-x86_64 -cdrom template-x86_64.iso -m 512M -boot d
+qemu-system-x86_64 -cdrom apex.iso -m 512M -boot d
 ```
 
 ---
 
 ## Project Status
 
-ApexOS is currently in early beta development.
+ApexOS 2.0 has been released.
 
-Features may be incomplete, change, or contain bugs.
-
-**This is not a stable release.**
-
-More features and improvements are planned for future versions.
+Development continues with additional features, hardware support, desktop improvements, and application capabilities planned for future updates.
 
 ---
 
 ## Credits
 
-- **Developer:** parge-dev
-- **Bootloader:** Limine
-- **Project:** ApexOS
-- **Language:** C++
+| Role | Credit |
+|---|---|
+| Current Developer | XTEct-dev |
+| Original Developer | parge-dev |
+| Bootloader | Limine |
+| Kernel Language | C++ |
+| Desktop Environment | TriUI |
+| Project | ApexOS |
 
-Made by **parge-dev on GitHub**.
+### Original Project
+
+https://github.com/parge-dev/ApexOS
+
+### Maintained Fork
+
+https://github.com/XTEct-dev/apexOS
 
 ---
 
-**Thanks for checking out ApexOS!**
+**ApexOS 2.0 — Developed and maintained by XTEct-dev.**
+
+Thanks for checking out ApexOS!
